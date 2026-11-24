@@ -9,5 +9,6 @@ node_modules/
 # Arquivos gerados e do sistema operacional
 coverage/
 dist/
+backend/data/
 .DS_Store
 npm-debug.log*

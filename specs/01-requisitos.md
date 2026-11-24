@@ -97,7 +97,7 @@ O sistema deve ser compreendido como um ambiente de organização entre pessoas,
 - RF16: O sistema deve impedir a atribuição de responsável fora do projeto.
 - RF17: O sistema deve permitir a reatribuição de uma tarefa para outro integrante do projeto.
 - RF18: O sistema deve manter o campo de prazo da tarefa.
-- RF19: O sistema deve permitir que a tarefa tenha prioridade de acordo com a lista fixa: Baixa, Média, Alta.
+- RF19: O sistema deve calcular a prioridade da tarefa pelo prazo: Alta se atrasada, Média quando faltam até 5 dias e Baixa quando faltam mais de 5 dias.
 
 ### 3.4 Atualização de status
 
@@ -189,11 +189,11 @@ O sistema deve ser compreendido como um ambiente de organização entre pessoas,
 
 ### 8.2 Prioridade
 
-- Baixa
-- Média
-- Alta
+- Alta: tarefa atrasada.
+- Média: prazo em até 5 dias, incluindo o dia do vencimento.
+- Baixa: prazo em mais de 5 dias.
 
-Essas listas devem ser tratadas como valores fixos e reutilizáveis em formulários e filtros, sem se tornarem telas independentes de cadastro ou manutenção.
+Esses valores são calculados automaticamente pelo prazo, exibidos em formulários e filtros e não podem ser escolhidos manualmente.
 
 ## 9. Fora do escopo
 
@@ -289,7 +289,7 @@ Esta seção registra decisões posteriores ao escopo inicial e deve ser usada j
 - O detalhe deve apresentar um gráfico de progresso do projeto.
 - O detalhe deve mostrar, separadamente, percentual de progresso, total de tarefas, tarefas concluídas, tarefas atrasadas e quantidade de integrantes.
 - O gráfico e as métricas devem considerar somente as tarefas daquele projeto.
-- A lista de tarefas do detalhe deve mostrar título, descrição, responsável, status, prazo, urgência e indicador de atraso.
+- A lista de tarefas do detalhe deve mostrar título, descrição, responsável, status, prazo, prioridade calculada e indicador de atraso.
 - O detalhe deve mostrar a equipe vinculada ao projeto, sem misturar integrantes de outros projetos.
 - O detalhe deve oferecer um link de retorno para Projetos.
 
@@ -315,15 +315,11 @@ Esta seção registra decisões posteriores ao escopo inicial e deve ser usada j
 - A data de atualização deve ser posterior à data de criação do mesmo projeto.
 - As datas das tarefas podem ser diferentes das datas dos projetos e devem continuar representando o ciclo de cada tarefa.
 
-### 13.8 Status, prioridade e urgência
+### 13.8 Status, prioridade e atraso
 
-- Status e urgência são informações diferentes.
 - Os status continuam sendo somente A fazer, Em andamento e Concluída.
 - Atrasada é um marcador visual e nunca deve substituir o status.
-- A interface deve calcular a urgência operacional usando o prazo da tarefa:
-	- Alta: tarefa atrasada ou com até 9 dias restantes;
-	- Média: prazo entre 10 e 15 dias restantes;
-	- Baixa: prazo com mais de 15 dias restantes.
-- A página Tarefas deve permitir filtrar por status, responsável e urgência.
+- A prioridade é derivada automaticamente do prazo: Alta se atrasada, Média quando faltam até 5 dias e Baixa quando faltam mais de 5 dias.
+- Tarefas concluídas permanecem visíveis, mas não exibem prioridade ou atraso; exibem somente o status de conclusão.
+- A página Tarefas permite filtrar por status, responsável e prioridade calculada.
 - Os filtros podem ser combinados e devem atualizar a lista sem alterar os dados persistidos.
-- A prioridade fixa original do domínio continua existindo para validação; a urgência exibida é uma classificação operacional baseada no prazo.

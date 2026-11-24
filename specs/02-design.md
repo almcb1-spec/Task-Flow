@@ -16,6 +16,8 @@ O sistema será organizado em camadas simples:
 ### 2.1 Tecnologias definidas
 
 - **Tecnologias:** JavaScript, TypeScript, React, CSS e HTML.
+- **Backend:** Node.js 22.5+, Express e SQLite via `node:sqlite`; a API persiste projetos, integrantes e tarefas em banco relacional.
+- **Contexto do protótipo:** o usuário é configurado no servidor por `TASKFLOW_USER_NAME` (padrão Ana Lara). As permissões são verificadas por projeto. Esse contexto fixo não substitui autenticação para uma implantação multiusuário.
 - **Identidade visual:** logo oficial e estilos definidos no CSS.
 - **Qualidade:** validação das regras e testes dos fluxos principais na sessão 08.
 
@@ -56,6 +58,8 @@ Regras:
 
 - todo projeto tem 1 líder;
 - o projeto tem 1 líder e de 2 a 6 integrantes;
+- integrantes podem ser informados por nome ou identificador `@usuario`, mesmo sem participação em outras equipes;
+- tarefas iniciais podem ser enviadas na criação do projeto e devem apontar para um integrante ativo desse mesmo projeto;
 - o projeto pode ter várias tarefas;
 - a estrutura do projeto deve ser consistente com sua equipe e suas tarefas em todas as telas.
 
@@ -164,7 +168,7 @@ Prioridade:
 - Média
 - Alta
 
-Essas listas são fixas e não devem existir como telas de cadastro separadas.
+Os valores de prioridade são calculados pelo prazo: Alta se atrasada, Média quando faltam até 5 dias (incluindo o dia do vencimento) e Baixa quando faltam mais de 5 dias. Não devem ser escolhidos manualmente. Tarefas concluídas permanecem na lista, mas mostram somente o status de conclusão.
 
 ## 4. Regras de negócio no design
 
@@ -216,14 +220,14 @@ Base: /api
 
 - GET /api/projetos
 - GET /api/projetos/{id}
-- POST /api/projetos
+- POST /api/projetos — nome, descrição, 2 a 6 integrantes iniciais por nome ou `@usuário`, e tarefas iniciais opcionais; o criador é cadastrado como líder
 - PUT /api/projetos/{id}
-- DELETE /api/projetos/{id}
+- DELETE /api/projetos/{id} — requer confirmação explícita
 
 ### 5.2 Integrantes
 
 - GET /api/projetos/{id}/integrantes
-- POST /api/projetos/{id}/integrantes
+- POST /api/projetos/{id}/integrantes — aceita pessoas por nome ou `@usuário`, mesmo sem participação em outras equipes
 - DELETE /api/projetos/{id}/integrantes/{integranteId}
 
 ### 5.3 Tarefas
@@ -232,12 +236,15 @@ Base: /api
 - GET /api/projetos/{id}/tarefas/{tarefaId}
 - POST /api/projetos/{id}/tarefas
 - PUT /api/projetos/{id}/tarefas/{tarefaId}
-- DELETE /api/projetos/{id}/tarefas/{tarefaId}
+- DELETE /api/projetos/{id}/tarefas/{tarefaId} — requer confirmação explícita
+- PATCH /api/projetos/{id}/tarefas/{tarefaId}/responsavel
 - PATCH /api/projetos/{id}/tarefas/{tarefaId}/status
 
 ### 5.4 Dashboard
 
 - GET /api/projetos/{id}/dashboard
+- GET /api/tarefas — lista tarefas dos projetos acessíveis, com filtros
+- GET /api/relatorios — resumo calculado dos projetos acessíveis
 
 Resposta esperada:
 ```json
@@ -257,8 +264,12 @@ Resposta esperada:
 
 - header com logo do TaskFlow;
 - cards com resumo do projeto;
-- botão de criação de projeto para o líder;
+- botão **Fazer projeto**, que abre uma página dedicada de criação;
 - indicadores de membros, tarefas e progresso.
+
+### 6.1.1 Criação do projeto
+
+A página de criação ocupa a área principal disponível e se adapta a telas menores. O líder pode adicionar de 2 a 6 integrantes, incluindo usuários informados pelo identificador `@usuario`, e incluir tarefas iniciais. Para cada tarefa, seleciona um responsável da própria equipe e prazo; a prioridade é calculada automaticamente. O projeto, os integrantes e as tarefas são persistidos juntos, com as tarefas vinculadas ao projeto e ao integrante escolhido.
 
 ### 6.2 Detalhe do projeto
 
@@ -375,7 +386,7 @@ O detalhe é a tela de execução e administração contextual. Ele contém:
 - total de tarefas, concluídas, atrasadas e integrantes;
 - barra de progresso;
 - lista completa das tarefas do projeto;
-- responsável, status, prazo, urgência e atraso de cada tarefa;
+- responsável, status, prazo, prioridade calculada e atraso de cada tarefa;
 - equipe exclusivamente daquele projeto;
 - controles administrativos visíveis apenas ao líder.
 
@@ -390,7 +401,7 @@ O Dashboard não mistura os indicadores dos projetos em um único bloco detalhad
 - tarefas concluídas;
 - tarefas atrasadas;
 - barra ou gráfico de progresso;
-- tarefas do projeto com responsável, status, prazo e urgência.
+- tarefas do projeto com responsável, status, prazo e prioridade calculada.
 
 O Dashboard não deve apresentar dois ou mais atalhos equivalentes para a página global de Tarefas. O menu lateral permanece como acesso principal.
 
@@ -400,11 +411,11 @@ A tela Equipe lista integrantes reais, agrupados ou identificados pelo projeto a
 
 ### 10.7 Tarefas
 
-A tela global Tarefas exibe tarefas dos projetos acessíveis ao usuário. Cada item deve informar título, descrição, projeto, responsável, status, prazo e urgência. Os filtros previstos são status, responsável e urgência. O filtro não modifica os dados, apenas altera a visualização.
+A tela global Tarefas exibe tarefas dos projetos acessíveis ao usuário. Cada item deve informar título, descrição, projeto, responsável, status, prazo e prioridade calculada. Os filtros previstos são status, responsável e prioridade. O filtro não modifica os dados, apenas altera a visualização.
 
 ### 10.8 Relatórios
 
-Relatórios apresenta a distribuição das tarefas por status e indicadores gerais de projetos acompanhados e tarefas atrasadas. Os números devem ser calculados a partir dos dados atuais, sem valores ilustrativos fixos.
+Cada projeto possui um relatório separado com descrição, contagem de tarefas e atrasos, distribuição por status e lista de tarefas com responsáveis e prioridades. Não são exibidos integrantes nem bloco de progresso geral. Os dados devem pertencer exclusivamente ao projeto selecionado.
 
 ## 11. Regras de interação e estados
 

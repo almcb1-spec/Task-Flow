@@ -355,7 +355,7 @@ Permitir ao líder gerenciar o ciclo completo de tarefas.
 
 Deve ser feito:
 
-- implementar criação de tarefa (POST /api/projetos/{id}/tarefas) com campos: título, descrição, responsável, prioridade, prazo
+- implementar criação de tarefa (POST /api/projetos/{id}/tarefas) com campos: título, descrição, responsável e prazo; a prioridade é calculada automaticamente
 - implementar edição de tarefa (PUT /api/projetos/{id}/tarefas/{tarefaId})
 - implementar exclusão de tarefa (DELETE /api/projetos/{id}/tarefas/{tarefaId}) com confirmação
 - validar autorização (apenas líder) antes de cada operação
@@ -450,22 +450,22 @@ Regras:
 
 Dependências: T05.01
 
-### 7.4 T05.04 — Implementar prioridades fixas
+### 7.4 T05.04 — Calcular prioridade pelo prazo
 
-Aplicar a prioridade da tarefa conforme lista fixa do sistema.
+Calcular a prioridade da tarefa conforme os dias restantes até o prazo.
 
 Deve ser feito:
 
-- permitir escolha de prioridade na criação e edição de tarefa (Baixa, Média, Alta)
+- calcular prioridade alta para tarefa atrasada
+- calcular prioridade média quando faltarem até 5 dias, incluindo o dia do vencimento
+- calcular prioridade baixa quando faltarem mais de 5 dias
 - exibir prioridade na listagem e no detalhe
-- bloquear tentativas de usar valores fora do conjunto fixo
-- nenhuma tela de cadastro de prioridades deve existir
 
 Regras:
 
-- prioridade aceita somente Baixa, Média ou Alta
-- valores devem ser validados na persistência
-- lista é fixa e imutável pelo sistema
+- prioridade deve ser recalculada com base no prazo atual
+- os valores exibidos são Baixa, Média e Alta
+- prioridade não pode ser escolhida manualmente
 
 Dependências: T04.02, T02.04
 
@@ -492,23 +492,24 @@ Regras:
 
 Dependências: T05.01, T05.03
 
-### 8.1.1 T06.01A — Classificar urgência pelo prazo
+### 8.1.1 T06.01A — Calcular prioridade pelo prazo
 
 Deve ser feito:
 
 - calcular a quantidade de dias restantes até o prazo;
-- classificar como Alta tarefas atrasadas ou com até 9 dias restantes;
-- classificar como Média tarefas com 10 a 15 dias restantes;
-- classificar como Baixa tarefas com mais de 15 dias restantes;
-- exibir a urgência ao lado do status sem substituir o status original;
+- classificar como Alta tarefas atrasadas;
+- classificar como Média tarefas com prazo em até 5 dias, incluindo o dia do vencimento;
+- classificar como Baixa tarefas com prazo em mais de 5 dias;
+- exibir a prioridade calculada ao lado do status sem substituir o status original;
 - aplicar a mesma classificação em listagens e detalhes.
 
 Regras:
 
 - a data atual deve participar do cálculo;
-- tarefa concluída não deve ser marcada como atrasada;
+- a prioridade deve ser recalculada conforme o prazo;
 - prazo e status continuam sendo dados próprios da tarefa;
-- a classificação operacional não cria novos valores de status.
+- atraso é um marcador separado e não altera o status;
+- tarefas concluídas permanecem listadas, mas exibem somente o status de conclusão.
 
 Dependências: T05.03, T06.01
 
@@ -583,7 +584,7 @@ Deve ser feito:
 - mostrar descrição e identificação do projeto;
 - exibir gráfico ou indicador circular de progresso;
 - exibir total de tarefas, concluídas, atrasadas e percentual do próprio projeto;
-- listar as tarefas daquele projeto com responsável, status, prazo e urgência;
+- listar as tarefas daquele projeto com responsável, status, prazo e prioridade calculada;
 - evitar métricas globais dentro do bloco de um projeto;
 - manter o Dashboard sem atalhos repetidos para Tarefas.
 

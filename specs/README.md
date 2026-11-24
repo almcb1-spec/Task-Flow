@@ -38,19 +38,23 @@ O Dashboard apresenta um bloco separado para cada projeto. Cada bloco possui gr�
 
 ### Detalhe do projeto
 
-Cada projeto possui sua própria página. Ela mostra descrição, criação, atualização, gráfico de progresso, métricas, tarefas completas com responsável, status, prazo, urgência e atraso, além da equipe daquele projeto. O líder pode adicionar tarefas e integrantes e remover integrantes, sempre respeitando a reatribuição obrigatória de tarefas. Um integrante comum apenas consulta o conteúdo.
+Cada projeto possui sua própria página. Ela mostra descrição, criação, atualização, gráfico de progresso, métricas, tarefas completas com responsável, status, prazo, prioridade calculada e atraso, além da equipe daquele projeto. O líder pode adicionar tarefas e integrantes e remover integrantes, sempre respeitando a reatribuição obrigatória de tarefas. Um integrante comum apenas consulta o conteúdo.
 
 ### Equipe
 
-Lista os integrantes reais de cada projeto e seus papéis. Os nomes usados são Ana Lara, Eduardo Caio, Giovanna, Alana, Milena, Luísa e Yasmim, conforme o cadastro do projeto.
+Lista os integrantes de cada projeto e seus papéis. Os dados iniciais usam Ana Lara, Eduardo Caio, Giovanna, Alana, Milena, Luísa e Yasmim; líderes também podem adicionar novos integrantes informando um nome ou `@usuário`.
+
+### Criação de projetos
+
+A ação **Fazer projeto** abre uma página dedicada. O líder pode adicionar de 2 a 6 integrantes por nome ou `@usuário` e, opcionalmente, criar tarefas iniciais com responsável escolhido entre a equipe do projeto. O projeto, os integrantes e as tarefas são salvos juntos; cada tarefa deve apontar para um integrante do mesmo projeto. No protótipo atual, `@usuário` é um identificador local da equipe, não uma conta autenticável nem um convite enviado.
 
 ### Tarefas
 
-Lista as tarefas acessíveis e permite filtrar por status, responsável e urgência. A urgência é derivada do prazo: Alta para atrasadas ou com até 9 dias; Média entre 10 e 15 dias; Baixa acima de 15 dias. Isso não altera o status fixo da tarefa.
+Lista as tarefas acessíveis e permite filtrar por status, responsável e prioridade. A prioridade é derivada do prazo: Alta para atrasadas; Média quando faltam até 5 dias, incluindo o dia do vencimento; Baixa quando faltam mais de 5 dias. Tarefas concluídas permanecem visíveis sem prioridade, exibindo somente o status de conclusão.
 
 ### Relatórios
 
-Mostra a distribuição das tarefas por status e indicadores calculados de projetos acompanhados e tarefas atrasadas.
+Cada projeto possui um relatório próprio, com descrição, contagem de tarefas e atrasos, distribuição por status e a lista de tarefas com responsáveis e prioridades. O relatório não inclui integrantes nem bloco de progresso geral.
 
 ## Estado inicial dos projetos
 
@@ -70,18 +74,34 @@ As datas são diferentes e devem permanecer visíveis no resumo ou no detalhe. C
 - Integrantes só alteram tarefas próprias.
 - O líder pode alterar qualquer tarefa.
 - Status fixos: A fazer, Em andamento, Concluída.
-- Prioridade fixa: Baixa, Média, Alta.
+- Prioridade calculada pelo prazo: Alta se atrasada, Média se faltam até 5 dias, Baixa se faltam mais de 5 dias.
 - Tarefa atrasada é um marcador visual e não um status.
 
 ## Como rodar
 
-```bash
-npm install
-npm run dev
+**Modo mais fácil:** no Explorador de Arquivos, dê dois cliques em `iniciar.bat`, na pasta principal do projeto. Ele abre o backend e o frontend em duas janelas; mantenha ambas abertas e acesse `http://localhost:5173`.
+
+Na primeira execução, se as dependências ainda não estiverem instaladas, abra um terminal em cada pasta e rode `npm.cmd install` uma vez.
+
+Para iniciar manualmente, use dois terminais. No primeiro:
+
+```powershell
+cd backend
+npm.cmd run dev
 ```
+
+No segundo:
+
+```powershell
+cd frontend
+npm.cmd run dev
+```
+
+O frontend está implementado em React, TypeScript e Vite. O servidor de desenvolvimento encaminha `/api` para o backend em `http://localhost:3333`.
 
 ## API base
 
+- GET /api/health
 - GET /api/projetos
 - GET /api/projetos/:id
 - POST /api/projetos
@@ -91,10 +111,16 @@ npm run dev
 - POST /api/projetos/:id/integrantes
 - DELETE /api/projetos/:id/integrantes/:integranteId
 - GET /api/projetos/:id/tarefas
+- GET /api/projetos/:id/tarefas/:tarefaId
 - POST /api/projetos/:id/tarefas
+- PUT /api/projetos/:id/tarefas/:tarefaId
+- DELETE /api/projetos/:id/tarefas/:tarefaId
+- PATCH /api/projetos/:id/tarefas/:tarefaId/responsavel
 - PATCH /api/projetos/:id/tarefas/:tarefaId/status
 - GET /api/projetos/:id/dashboard
+- GET /api/tarefas
+- GET /api/relatorios
 
 ## Observações
 
-Este projeto ainda está em estrutura inicial de backend e segue os requisitos definidos no briefing e nos documentos de requisitos/design/tasks.
+O backend implementa a API descrita nas specs, com persistência SQLite, migração inicial, dados de demonstração e testes automatizados. As instruções de execução, rotas e contratos estão em [backend/README.md](../backend/README.md).
