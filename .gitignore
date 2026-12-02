@@ -1,4 +1,4 @@
-# Dependências Node.js em qualquer subprojeto
+# Dependências Node.js
 node_modules/
 
 # Configurações locais e segredos
@@ -6,9 +6,11 @@ node_modules/
 .env.*
 !.env.example
 
-# Arquivos gerados e do sistema operacional
+# Arquivos gerados
 coverage/
 dist/
 backend/data/
+
+# Sistema operacional e logs
 .DS_Store
 npm-debug.log*

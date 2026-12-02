@@ -69,21 +69,19 @@ Resultados registrados:
 
 ## Como executar
 
-Em um terminal, iniciar o backend:
+Na pasta raiz, na primeira execução:
 
 ```powershell
-cd backend
 npm.cmd install
+```
+
+Depois, iniciar backend e frontend juntos:
+
+```powershell
 npm.cmd run dev
 ```
 
-Em outro terminal, iniciar o frontend:
-
-```powershell
-cd frontend
-npm.cmd install
-npm.cmd run dev
-```
+Atualização posterior: a inicialização passou a ser feita pela raiz com o script único acima. Os mesmos comandos continuam válidos dentro de cada pasta para uso específico, mas não são necessários no fluxo normal.
 
 O frontend exige Node.js 22.12 ou superior. O backend usa `node:sqlite` e exige Node.js 22.5 ou superior.
 

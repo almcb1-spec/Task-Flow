@@ -2,15 +2,6 @@
 
 API REST em Node.js 22.5+ e Express, com persistência SQLite usando `node:sqlite`.
 
-## Executar
-
-No PowerShell, a partir desta pasta:
-
-```powershell
-npm.cmd install
-npm.cmd run dev
-```
-
 O banco é criado em `data/taskflow.sqlite` e recebe a migração e os dois projetos iniciais na primeira execução. Copie `.env.example` para `.env` para ajustar `PORT`, `DATABASE_PATH` ou `TASKFLOW_USER_NAME`. O caminho relativo do banco é resolvido a partir da pasta de execução.
 
 O cenário inicial segue as datas, projetos, tarefas e integrantes descritos nas specs. As tarefas começam como `A fazer` e usam a data de atualização do projeto como prazo; descrições iniciais ficam vazias. A prioridade é calculada a partir do prazo.

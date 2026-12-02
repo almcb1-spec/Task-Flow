@@ -77,26 +77,6 @@ As datas são diferentes e devem permanecer visíveis no resumo ou no detalhe. C
 - Prioridade calculada pelo prazo: Alta se atrasada, Média se faltam até 5 dias, Baixa se faltam mais de 5 dias.
 - Tarefa atrasada é um marcador visual e não um status.
 
-## Como rodar
-
-**Modo mais fácil:** no Explorador de Arquivos, dê dois cliques em `iniciar.bat`, na pasta principal do projeto. Ele abre o backend e o frontend em duas janelas; mantenha ambas abertas e acesse `http://localhost:5173`.
-
-Na primeira execução, se as dependências ainda não estiverem instaladas, abra um terminal em cada pasta e rode `npm.cmd install` uma vez.
-
-Para iniciar manualmente, use dois terminais. No primeiro:
-
-```powershell
-cd backend
-npm.cmd run dev
-```
-
-No segundo:
-
-```powershell
-cd frontend
-npm.cmd run dev
-```
-
 O frontend está implementado em React, TypeScript e Vite. O servidor de desenvolvimento encaminha `/api` para o backend em `http://localhost:3333`.
 
 ## API base
@@ -123,4 +103,4 @@ O frontend está implementado em React, TypeScript e Vite. O servidor de desenvo
 
 ## Observações
 
-O backend implementa a API descrita nas specs, com persistência SQLite, migração inicial, dados de demonstração e testes automatizados. As instruções de execução, rotas e contratos estão em [backend/README.md](../backend/README.md).
+O backend implementa a API descrita nas specs, com persistência SQLite, migração inicial, dados de demonstração e testes automatizados. Para iniciar o projeto, use o [README raiz](../README.md). Os detalhes da API estão em [backend/README.md](../backend/README.md).

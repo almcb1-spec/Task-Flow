@@ -2,23 +2,6 @@
 
 Aplicação React + TypeScript + Vite para o protótipo TaskFlow.
 
-## Executar localmente
-
-Inicie primeiro o backend, em um terminal:
-
-```powershell
-cd ..\backend
-npm.cmd install
-npm.cmd run dev
-```
-
-Em outro terminal, nesta pasta:
-
-```powershell
-npm.cmd install
-npm.cmd run dev
-```
-
 O Vite abre o frontend e encaminha `/api` para `http://localhost:3333`. Para apontar para outra API, configure `VITE_API_URL` (veja `.env.example`).
 
 ## Build e lint
